@@ -3,10 +3,10 @@ import { Reveal, Section, SectionHeading } from './ui';
 import portrait from '../assets/about.webp';
 
 const stats = [
-  { value: '5', label: 'Projects shipped' },
-  { value: '750+', label: 'Study files on ScholarSpace' },
+  { value: '6', label: 'Projects shipped' },
+  { value: '800+', label: 'Study files on ScholarSpace' },
+  { value: '89+', label: 'Shorts made by YT Clipper' },
   { value: 'JPMC', label: 'Software engineering simulation' },
-  { value: 'SQL', label: 'HackerRank certified (Adv.)' },
 ];
 
 export function AboutSection() {
@@ -38,7 +38,7 @@ export function AboutSection() {
             <p className="mb-10 max-w-xl text-sm font-light leading-[1.85] text-[#b3a497] md:text-[15px]">
               I'm <span className="font-medium text-[#f3dbb3]">Rahul Singh</span>, a Software Engineer focused on
               RESTful APIs, event-driven microservices and relational databases with Java, Spring Boot and Apache
-              Kafka. With a strong foundation in data structures, algorithms and OOP, I turn complex requirements
+              Kafka, plus hybrid-search RAG and automated AI pipelines. With a strong foundation in data structures, algorithms and OOP, I turn complex requirements
               into scalable, production-ready backend systems.
             </p>
           </Reveal>
