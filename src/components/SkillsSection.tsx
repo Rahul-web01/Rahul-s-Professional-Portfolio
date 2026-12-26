@@ -25,16 +25,16 @@ const categories = [
     badge: 'Persistence',
     stat: 'SQL certified',
     span: 'lg:col-span-5',
-    items: ['MySQL', 'TiDB Cloud', 'H2', 'SQLite FTS5', 'Indexing'],
-    description: 'Relational schemas with JPA entity relationships, cloud MySQL over TLS, and full-text search indexes with BM25 ranking.',
+    items: ['PostgreSQL', 'pgvector', 'MySQL', 'TiDB Cloud', 'SQLite FTS5', 'Flyway', 'Hybrid search'],
+    description: 'Relational schemas with JPA and Flyway migrations, PostgreSQL with pgvector, and hybrid BM25 + embedding search measured by MRR.',
   },
   {
     title: 'Cloud, DevOps & tooling',
     badge: 'Delivery',
     stat: 'AWS in progress',
     span: 'lg:col-span-7',
-    items: ['AWS', 'Git', 'GitHub', 'Maven', 'CI/CD', 'Linux', 'JUnit', 'Postman', 'IntelliJ IDEA', 'Agile/Scrum'],
-    description: 'Git-based CI/CD workflows and Agile delivery, backed by JUnit testing and Postman-driven API validation.',
+    items: ['GitHub Actions', 'Docker', 'Docker Compose', 'Testcontainers', 'JUnit', 'pytest', 'Micrometer', 'Maven', 'Linux', 'AWS'],
+    description: 'GitHub Actions CI on every push, Docker Compose environments, integration tests with Testcontainers, and metrics with Micrometer.',
   },
 ];
 

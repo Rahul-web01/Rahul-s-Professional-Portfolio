@@ -14,17 +14,42 @@ interface Project {
 const projects: Project[] = [
   {
     title: 'JobPilot',
-    category: 'Automation / AI job-search assistant',
+    category: 'Backend / AI job-search assistant',
     description:
-      'Free, private job-search assistant that runs on your own machine. Pulls openings from Greenhouse, Lever and Remotive, scores each one 0–100 against your skills, titles and locations, and uses a local LLM (Ollama) to tailor a resume summary and cover letter as PDFs. Playwright auto-fills real application forms but never submits, and an HR outreach module finds published hiring emails, drafts a note and sends it from your Gmail with follow-up reminders.',
+      'Private job-search assistant built with Java 21 and Spring Boot. Pulls openings from 18+ sources (Greenhouse, Lever, Ashby, Workday, SmartRecruiters, YC) in parallel on virtual threads, with per-source timeouts and retries with exponential backoff. A pluggable RankingStrategy (keyword, embedding, hybrid) is scored by precision@10 on hand-labelled jobs, and a local LLM (Ollama) tailors a resume summary and cover letter per job without inventing experience. 115 tests run in GitHub Actions CI, with Testcontainers PostgreSQL, Flyway migrations and Micrometer metrics.',
     githubUrl: 'https://github.com/Rahul-web01/job-pilot',
-    liveUrl: 'https://github.com/Rahul-web01/job-pilot#demo',
-    liveLabel: 'See demo',
-    tech: ['Java 21', 'Spring Boot', 'H2', 'Thymeleaf', 'Playwright', 'Ollama (local LLM)', 'PDFBox', 'Gmail SMTP'],
+    tech: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Flyway', 'Playwright', 'Ollama (local LLM)', 'Docker', 'GitHub Actions'],
     metrics: [
-      ['Job sources', 'Greenhouse · Lever · Remotive'],
-      ['Matching', '0–100 fit score'],
-      ['Privacy', '100% local, no API keys'],
+      ['Job sources', '18+, fetched in parallel'],
+      ['One search', '507 jobs found'],
+      ['Tests', '115 in CI'],
+    ],
+  },
+  {
+    title: 'YT Clipper',
+    category: 'Automation / AI video pipeline',
+    description:
+      'Pipeline that turns long podcasts and concerts into ready-to-post YouTube Shorts. It transcribes with Whisper, picks highlights with LLMs (Groq with Gemini fallback), cuts captioned 9:16 clips with FFmpeg and schedules uploads with the YouTube Data API. A job database tracks every stage with retries, a nightly run sends Telegram alerts, and a views dashboard compares highlight strategies by retention. 22 pytest tests run in CI.',
+    githubUrl: 'https://github.com/Rahul-web01/yt-clipper',
+    tech: ['Python', 'faster-whisper', 'FFmpeg', 'LLM APIs', 'YouTube Data API', 'SQLite', 'Docker'],
+    metrics: [
+      ['Output', '89+ Shorts · 4 channels'],
+      ['Rendering', '2.1x faster (parallel)'],
+      ['Disk use', '98% less (24 GB → 0.5 GB)'],
+    ],
+  },
+  {
+    title: 'ScholarSpace',
+    category: 'Search / RAG / Ed-tech',
+    description:
+      'Free study-material hub for university students, organised by college, course and year. A nightly GitHub Actions pipeline reads every new file, including 13,800+ scanned and handwritten pages with offline OCR, and rebuilds the index. Search is hybrid (BM25 + bge-small embeddings, reciprocal rank fusion) with cited LLM answers and an extractive fallback, measured on a 50-question evaluation set. Includes a Spring Boot + PostgreSQL/pgvector search API, moderated uploads and an SGPA calculator.',
+    githubUrl: 'https://github.com/Rahul-web01/Scholarspace-main',
+    liveUrl: 'https://scholarspace-main.vercel.app/',
+    tech: ['Python', 'Java 21', 'Spring Boot', 'PostgreSQL + pgvector', 'SQLite FTS5', 'GitHub Actions', 'Vercel'],
+    metrics: [
+      ['Library', '800+ files · 130+ subjects'],
+      ['Top-5 accuracy', '94% → 100%'],
+      ['OCR', '13,800+ pages read'],
     ],
   },
   {
@@ -55,20 +80,6 @@ const projects: Project[] = [
     ],
   },
   {
-    title: 'ScholarSpace',
-    category: 'Search / Ed-tech',
-    description:
-      'Free study-material hub for university students: notes, previous-year papers and practice sets organised by college, course and year. Its "Ask Notes" feature is a Python serverless search API with an SQLite FTS5 index and BM25 ranking that searches inside every PDF, Word and PowerPoint file, including OCR\'d handwritten pages. Python tools crawl Google Drive to build the catalogue, and student uploads are moderated.',
-    githubUrl: 'https://github.com/Rahul-web01/Scholarspace-main',
-    liveUrl: 'https://scholarspace-main.vercel.app/',
-    tech: ['Python', 'SQLite FTS5', 'BM25 search', 'JavaScript', 'Google Drive', 'Vercel'],
-    metrics: [
-      ['Library', '750+ files · 90 subjects'],
-      ['Search', 'Full-text, BM25 ranked'],
-      ['Extras', 'SGPA calculator · uploads'],
-    ],
-  },
-  {
     title: 'Live Currency Converter',
     category: 'Frontend / API integration',
     description:
@@ -88,7 +99,7 @@ export function ProjectsSection() {
   return (
     <Section id="work">
       <SectionHeading eyebrow="02 / Featured work" title="Selected works." accent="Engineered value.">
-        Products I've designed and shipped, from Kafka microservices and secured Spring apps to local-AI automation.
+        Products I've designed and shipped, from Kafka microservices and secured Spring apps to hybrid-search RAG and AI pipelines, with tests, CI and measured results.
       </SectionHeading>
 
       {/* On large screens the cards stick and stack on top of each other as you scroll (pure CSS). */}
