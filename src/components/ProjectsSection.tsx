@@ -26,6 +26,19 @@ const projects: Project[] = [
     ],
   },
   {
+    title: 'Order Saga',
+    category: 'Backend / Distributed systems',
+    description:
+      'Four Spring Boot microservices (Order, Inventory, Payment, Notification) that process orders over Apache Kafka using an orchestrated Saga with compensation and the Transactional Outbox pattern. Idempotent consumers, retries with exponential backoff and dead-letter topics keep it correct when things fail, and one OpenTelemetry trace follows each order across all 4 services. In a 10,000-order chaos run (20% declined payments, 10% gateway timeouts, 5% duplicate deliveries and the payment service killed mid-run) an invariant checker found zero lost and zero duplicated orders. 14 Testcontainers integration tests (real Kafka + PostgreSQL) run in GitHub Actions CI.',
+    githubUrl: 'https://github.com/Rahul-web01/order-saga',
+    tech: ['Java 21', 'Spring Boot', 'Apache Kafka', 'PostgreSQL', 'Testcontainers', 'OpenTelemetry', 'Prometheus', 'Grafana', 'Docker'],
+    metrics: [
+      ['Chaos run', '10,000 orders'],
+      ['Lost / duplicated', '0 / 0'],
+      ['Services', '4 over Kafka'],
+    ],
+  },
+  {
     title: 'YT Clipper',
     category: 'Automation / AI video pipeline',
     description:
