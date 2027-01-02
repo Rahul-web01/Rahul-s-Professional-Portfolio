@@ -31,10 +31,10 @@ const categories = [
   {
     title: 'Cloud, DevOps & tooling',
     badge: 'Delivery',
-    stat: 'AWS in progress',
+    stat: 'AWS serverless',
     span: 'lg:col-span-7',
-    items: ['GitHub Actions', 'Docker', 'Docker Compose', 'Testcontainers', 'JUnit', 'pytest', 'Micrometer', 'Maven', 'Linux', 'AWS'],
-    description: 'GitHub Actions CI on every push, Docker Compose environments, integration tests with Testcontainers, and metrics with Micrometer.',
+    items: ['AWS Lambda', 'Amazon S3', 'DynamoDB', 'Cognito', 'IAM', 'EC2', 'GitHub Actions', 'Docker', 'Docker Compose', 'Testcontainers', 'JUnit', 'pytest', 'Micrometer', 'Maven', 'Linux'],
+    description: 'Serverless apps on AWS (Lambda, S3 presigned URLs, DynamoDB, Cognito) with least-privilege IAM, GitHub Actions CI on every push, Docker Compose environments, integration tests with Testcontainers, and metrics with Micrometer.',
   },
 ];
 

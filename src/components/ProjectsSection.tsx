@@ -39,6 +39,20 @@ const projects: Project[] = [
     ],
   },
   {
+    title: 'Cloud Drive',
+    category: 'Cloud / Serverless AWS',
+    description:
+      'Google-Drive-style file storage running fully serverless on AWS. Files go straight from the browser to a private S3 bucket through 5-minute presigned URLs, so the API never carries file bytes, and a pending → ready commit checked with HeadObject keeps half-finished uploads hidden. Folders, rename and move, trash and restore, and search are metadata in DynamoDB (userId / fileId keys), with Cognito JWT auth isolating every user\'s data. The same Express 5 app first ran on EC2 and was moved to AWS Lambda with a thin adapter and no logic changes, cutting hosting from about $12 to about $0 a month with multi-AZ availability built in.',
+    githubUrl: 'https://github.com/Rahul-web01/cloud-drive',
+    liveUrl: 'https://so7jp4r4ecuegwircd3ryyz5te0ivbfk.lambda-url.ap-south-1.on.aws/',
+    tech: ['Node.js', 'Express 5', 'AWS Lambda', 'Amazon S3', 'DynamoDB', 'Cognito', 'IAM', 'CloudWatch'],
+    metrics: [
+      ['Hosting cost', '~$12 → ~$0 / month'],
+      ['Uploads', 'Direct to S3 (presigned)'],
+      ['Availability', 'Multi-AZ, serverless'],
+    ],
+  },
+  {
     title: 'YT Clipper',
     category: 'Automation / AI video pipeline',
     description:
